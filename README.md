@@ -16,14 +16,14 @@ Configure with `PORT=8000`, `HOST=0.0.0.0`, and `DATABASE_PATH=/path/to/sales.db
 
 ## Deploy to Render
 
-A `render.yaml` Blueprint is included. It provisions a Python web service and a 1 GB persistent disk mounted at `/var/data`, so the SQLite database and imported orders survive service restarts. The persistent disk requires a paid Render service plan; review current Render pricing before provisioning.
+A `render.yaml` Blueprint is included for Render's free web-service tier. It can host a portfolio/demo version without a payment method, but free instances spin down when idle and use ephemeral storage. The app seeds synthetic orders on startup; imported orders can be lost on restart, redeploy, or spin-down. Do not rely on this tier for persistent business data. Check Render's current free-tier limits before deploying.
 
 1. Push this repository to a GitHub repository you control.
 2. In Render, choose **New → Blueprint** and connect that GitHub repository.
-3. Select the branch containing this project and approve the resources from `render.yaml`.
+3. Select the branch containing this project and approve the free web service from `render.yaml`.
 4. Wait for the deploy to finish, then open the service URL. Verify `/api/health` responds with `{"ok": true, ...}`.
 
-The first boot seeds synthetic demo orders if the database is empty. Uploaded order data is stored on the persistent disk. Keep the service URL and repository public only if you intend them to be public; add authentication before using non-demo/private business data. The included app currently has no login or access controls.
+For durable storage, use a paid persistent disk or migrate to a managed database. Keep the service URL and repository public only if you intend them to be public; add authentication before using non-demo/private business data. The included app currently has no login or access controls.
 
 ## API
 
